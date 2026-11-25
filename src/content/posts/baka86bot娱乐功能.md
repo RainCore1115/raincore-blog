@@ -1,11 +1,11 @@
 ---
 title: baka86bot 娱乐功能说明
-description: "baka86bot 娱乐与实用插件使用帮助（Yunzai + NoneBot 双版本）：鹿功能签到、杯面返还、KKB互动、戳戳榜、语音触发、肥鱼说、大肥鱼、随机抽象视频、课程表、在干嘛、命令用量、Token 用量、原神/星铁/绝区零、鸣潮、椰羊工具、明日方舟（森空岛绑定、练度、卫戍协议、MAA）、自动同意好友，以及 NoneBot 版谁是卧底、牛子PK、今日老婆、喜报、伪造消息、三角洲行动、AI 帮画等"
-tags: [bot, 娱乐, 鹿功能, 签到, 杯面, KKB, 戳一戳, 语音触发, 肥鱼说, 大肥鱼, 随机抽象视频, 课程表, 状态查询, 命令用量, token用量, tokens.ci, 原神, 星铁, 绝区零, 鸣潮, 椰羊, arknights, 明日方舟, 森空岛, 卫戍协议, MAA, NoneBot, 谁是卧底, 牛子PK, 今日老婆, 喜报, 伪造消息, 三角洲行动, AI帮画, randomvideo, auto-friend, 自动同意好友, 好友请求, 表情包]
+description: "baka86bot 娱乐与实用插件使用帮助（Yunzai + NoneBot 双版本）：鹿功能签到、杯面返还、KKB互动、戳戳榜、语音触发、肥鱼说、大肥鱼、随机抽象视频、课程表、在干嘛、命令用量、Token 用量、原神/星铁/绝区零、鸣潮、椰羊工具、明日方舟（森空岛绑定、练度、卫戍协议、MAA）、自动同意好友、广播通知，以及 NoneBot 版谁是卧底、牛子PK、今日老婆、喜报、伪造消息、三角洲行动、AI 帮画等"
+tags: [bot, 娱乐, 鹿功能, 签到, 杯面, KKB, 戳一戳, 语音触发, 肥鱼说, 大肥鱼, 随机抽象视频, 课程表, 状态查询, 命令用量, token用量, tokens.ci, 原神, 星铁, 绝区零, 鸣潮, 椰羊, arknights, 明日方舟, 森空岛, 卫戍协议, MAA, NoneBot, 谁是卧底, 牛子PK, 今日老婆, 喜报, 伪造消息, 三角洲行动, AI帮画, randomvideo, auto-friend, 自动同意好友, 广播通知, 好友请求, 表情包]
 category: bot使用帮助
 draft: false
 published: 2026-03-29
-updated: 2026-11-14
+updated: 2026-11-24
 ---
 
 # baka86bot 娱乐功能说明
@@ -36,6 +36,7 @@ updated: 2026-11-14
   <a href="#鸣潮查询" style="padding: 8px 16px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 8px; text-decoration: none; font-weight: 500;">🌊 鸣潮查询</a>
   <a href="#椰羊实用功能" style="padding: 8px 16px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border-radius: 8px; text-decoration: none; font-weight: 500;">🐑 椰羊实用功能</a>
   <a href="#明日方舟" style="padding: 8px 16px; background: linear-gradient(135deg, #232526 0%, #414345 100%); color: white; border-radius: 8px; text-decoration: none; font-weight: 500;">🛡️ 明日方舟</a>
+  <a href="#广播通知" style="padding: 8px 16px; background: linear-gradient(135deg, #ff9966 0%, #ff5e62 100%); color: white; border-radius: 8px; text-decoration: none; font-weight: 500;">📢 广播通知</a>
   <a href="#nonebot娱乐插件" style="padding: 8px 16px; background: linear-gradient(135deg, #0f2027 0%, #2c5364 100%); color: white; border-radius: 8px; text-decoration: none; font-weight: 500;">🤖 NoneBot 版插件</a>
 </div>
 
@@ -703,6 +704,27 @@ Bot：✅ 已添加语音触发  条目名：晚安  范围：仅群 888888  音
 
 ***
 
+<a name="广播通知"></a>
+
+## 📢 广播通知（gbtz）
+
+**主人专用**，往多个群批量发同一条消息。发指令后机器人会等你发内容，发完自动开始逐群推送；群与群之间默认随机延迟 4–6 秒，避免一次性刷太快。
+
+| 指令 | 说明 |
+| :--- | :--- |
+| `#广播通知` | 向机器人所在的**全部群**广播 |
+| `#白名单广播通知` | 只发给 `other.yaml` 里的 `whiteGroup`（白名单为空则提示失败） |
+| `#黑名单广播通知` | 只发给 `other.yaml` 里的 `blackGroup`（黑名单为空则提示失败） |
+| `0` 或 `#0` | 取消：等待内容时直接取消；已经在推送则发完当前这个群就停 |
+
+推送结束后会回一条汇总，包含成功数、失败数以及失败群号。广播内容支持图文、@ 等完整消息格式（原样转发）。
+
+> `0` 是很短的一词，主人随时发 `0` 都能取消；非主人发 `0` 不会触发。
+>
+> 逐群进度不显示，只回最终结果；中途取消的汇总会标注「广播已取消」。白/黑名单取自 `config/config/other.yaml`，改动即时生效。
+
+***
+
 <a name="nonebot娱乐插件"></a>
 
 ## 🤖 NoneBot 版娱乐插件
@@ -893,4 +915,4 @@ QQ 群多人小游戏，支持自定义词库与胜率排行，**投票在私聊
 
 ***
 
-*文档最后更新时间：2026-11-14*
+*文档最后更新时间：2026-11-24*
