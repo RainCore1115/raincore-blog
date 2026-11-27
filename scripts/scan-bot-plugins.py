@@ -21,6 +21,7 @@ import json
 import os
 import re
 import subprocess
+import time
 import sys
 from datetime import datetime
 
@@ -313,15 +314,26 @@ def scan_nonebot() -> dict:
         f"{creds.get('SSH_USER', 'root')}@{creds['SSH_HOST']}",
         "python3", "-",
     ]
-    try:
-        proc = subprocess.run(
-            cmd, input=REMOTE_SCAN, capture_output=True, text=True, timeout=120, env=env
-        )
-    except (subprocess.SubprocessError, OSError) as exc:
-        return {"error": f"SSH 失败: {exc}"}
-    if proc.returncode != 0:
-        msg = (proc.stderr or "").strip().splitlines()
-        return {"error": f"SSH 返回 {proc.returncode}: {msg[-1] if msg else 'unknown'}"}
+    # 该主机对短时间内的连续握手会 reset 连接，重试几轮再报错
+    last_err = "unknown"
+    proc = None
+    for attempt in range(1, 6):
+        try:
+            proc = subprocess.run(
+                cmd, input=REMOTE_SCAN, capture_output=True, text=True, timeout=120, env=env
+            )
+        except (subprocess.SubprocessError, OSError) as exc:
+            last_err = f"SSH 失败: {exc}"
+            proc = None
+        else:
+            if proc.returncode == 0:
+                break
+            msg = (proc.stderr or "").strip().splitlines()
+            last_err = f"SSH 返回 {proc.returncode}: {msg[-1] if msg else 'unknown'}"
+        if attempt < 5:
+            time.sleep(4 * attempt)
+    if proc is None or proc.returncode != 0:
+        return {"error": last_err}
     for line in reversed(proc.stdout.strip().splitlines()):
         line = line.strip()
         if line.startswith("{"):
@@ -443,6 +455,14 @@ def main() -> int:
         print(json.dumps(new, ensure_ascii=False, indent=2))
     else:
         print(build_report(old, new))
+
+    if (new.get("nonebot") or {}).get("error") and (old or {}).get("nonebot"):
+        if not (new.get("nonebot") or {}).get("error"):
+            pass
+        prev = old.get("nonebot") or {}
+        if prev and not prev.get("error"):
+            new["nonebot"] = prev
+            new.setdefault("meta", {})["nonebot_from_previous"] = True
 
     if args.save or old is None:
         save_snapshot(new)
