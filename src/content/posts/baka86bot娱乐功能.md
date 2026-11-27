@@ -1,16 +1,16 @@
 ---
 title: baka86bot 娱乐功能说明
-description: "baka86bot 娱乐与实用插件使用帮助（Yunzai + NoneBot 双版本）：鹿功能签到、杯面返还、KKB互动、戳戳榜、语音触发、肥鱼说、大肥鱼、随机抽象视频、课程表、在干嘛、命令用量、Token 用量、原神/星铁/绝区零、鸣潮、椰羊工具、明日方舟（森空岛绑定、练度、卫戍协议、MAA）、自动同意好友、广播通知，以及 NoneBot 版谁是卧底、牛子PK、今日老婆、喜报、伪造消息、三角洲行动、AI 帮画等"
-tags: [bot, 娱乐, 鹿功能, 签到, 杯面, KKB, 戳一戳, 语音触发, 肥鱼说, 大肥鱼, 随机抽象视频, 课程表, 状态查询, 命令用量, token用量, tokens.ci, 原神, 星铁, 绝区零, 鸣潮, 椰羊, arknights, 明日方舟, 森空岛, 卫戍协议, MAA, NoneBot, 谁是卧底, 牛子PK, 今日老婆, 喜报, 伪造消息, 三角洲行动, AI帮画, randomvideo, auto-friend, 自动同意好友, 广播通知, 好友请求, 表情包]
+description: "baka86bot 娱乐与实用插件使用帮助（Yunzai + NoneBot 双版本）：鹿功能签到、杯面返还、KKB互动、戳戳榜、语音触发、肥鱼说、大肥鱼、随机抽象视频、课程表、在干嘛、命令用量、Token 用量、原神/星铁/绝区零、鸣潮、椰羊工具、明日方舟（森空岛绑定、练度、卫戍协议、MAA），以及 NoneBot 版谁是卧底、牛子PK、今日老婆、喜报、伪造消息、三角洲行动、AI 帮画等"
+tags: [bot, 娱乐, 鹿功能, 签到, 杯面, KKB, 戳一戳, 语音触发, 肥鱼说, 大肥鱼, 随机抽象视频, 课程表, 状态查询, 命令用量, token用量, tokens.ci, 原神, 星铁, 绝区零, 鸣潮, 椰羊, arknights, 明日方舟, 森空岛, 卫戍协议, MAA, NoneBot, 谁是卧底, 牛子PK, 今日老婆, 喜报, 伪造消息, 三角洲行动, AI帮画, randomvideo, 好友请求, 表情包]
 category: bot使用帮助
 draft: false
 published: 2026-03-29
-updated: 2026-11-24
+updated: 2026-11-27
 ---
 
 # baka86bot 娱乐功能说明
 
-本文档介绍 baka86bot 的娱乐与实用功能，包括鹿功能签到系统、杯面返还机制、KKB 互动系统，以及戳戳榜、语音触发、肥鱼说、大肥鱼、随机抽象视频、课程表、在干嘛、命令用量、Token 用量、米哈游系列与鸣潮查询、椰羊小工具、自动同意好友等。
+本文档介绍 baka86bot 的娱乐与实用功能，包括鹿功能签到系统、杯面返还机制、KKB 互动系统，以及戳戳榜、语音触发、肥鱼说、大肥鱼、随机抽象视频、课程表、在干嘛、命令用量、Token 用量、米哈游系列与鸣潮查询、椰羊小工具等。
 
 > 🎵 **音游相关功能**（4K 准度计算器、osu!/Malody、舞萌DX、Phigros、Rizline、CHUNITHM、舞立方、Paradigm、PJSK）请看另一篇：[baka86bot 音游查分食用教程](/posts/bot-help-integrated/)。
 
@@ -27,7 +27,6 @@ updated: 2026-11-24
   <a href="#肥鱼说" style="padding: 8px 16px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 8px; text-decoration: none; font-weight: 500;">🐟 肥鱼说</a>
   <a href="#大肥鱼" style="padding: 8px 16px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; border-radius: 8px; text-decoration: none; font-weight: 500;">🐠 大肥鱼</a>
   <a href="#随机抽象视频" style="padding: 8px 16px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border-radius: 8px; text-decoration: none; font-weight: 500;">🎬 随机抽象视频</a>
-  <a href="#自动同意好友" style="padding: 8px 16px; background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%); color: white; border-radius: 8px; text-decoration: none; font-weight: 500;">🤝 自动同意好友</a>
   <a href="#课程表" style="padding: 8px 16px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; border-radius: 8px; text-decoration: none; font-weight: 500;">📅 课程表</a>
   <a href="#在干嘛" style="padding: 8px 16px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border-radius: 8px; text-decoration: none; font-weight: 500;">👀 在干嘛</a>
   <a href="#命令用量" style="padding: 8px 16px; background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%); color: white; border-radius: 8px; text-decoration: none; font-weight: 500;">📊 命令用量</a>
@@ -36,7 +35,6 @@ updated: 2026-11-24
   <a href="#鸣潮查询" style="padding: 8px 16px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 8px; text-decoration: none; font-weight: 500;">🌊 鸣潮查询</a>
   <a href="#椰羊实用功能" style="padding: 8px 16px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border-radius: 8px; text-decoration: none; font-weight: 500;">🐑 椰羊实用功能</a>
   <a href="#明日方舟" style="padding: 8px 16px; background: linear-gradient(135deg, #232526 0%, #414345 100%); color: white; border-radius: 8px; text-decoration: none; font-weight: 500;">🛡️ 明日方舟</a>
-  <a href="#广播通知" style="padding: 8px 16px; background: linear-gradient(135deg, #ff9966 0%, #ff5e62 100%); color: white; border-radius: 8px; text-decoration: none; font-weight: 500;">📢 广播通知</a>
   <a href="#nonebot娱乐插件" style="padding: 8px 16px; background: linear-gradient(135deg, #0f2027 0%, #2c5364 100%); color: white; border-radius: 8px; text-decoration: none; font-weight: 500;">🤖 NoneBot 版插件</a>
 </div>
 
@@ -219,9 +217,7 @@ KKB（扣扣B）是一个趣味互动系统，消耗杯面对群友进行"注入
 | `#修改语音 [条目名]` | 主人任意；普通用户仅限**本群的非全局条目** | 逐项修改触发词、触发条件、概率、冷却、附带文字、重录音频等 |
 | `#语音列表` | 所有人 | 查看可用条目（普通用户只看本群可用的） |
 | `#删除语音 <条目名>` | 主人任意；普通用户仅限**自己**在本群添加的 | 删除条目并清理自动生成的音频 |
-| `#语音触发模式 [1/2]` | **仅主人** | 切换群聊全局触发条件（包含关键词 / 只有关键词） |
 | `#语音关闭` / `#语音开启` | 所有人 | 关闭 / 恢复**本群**的全部语音触发 |
-| `#语音关闭 全局` / `#语音开启 全局` | **仅主人** | 关闭 / 恢复**所有群**（私聊不受影响） |
 | `#语音帮助` | 所有人 | 命令菜单（也认 `#语音菜单` / `#语音命令` / `#语音用法`） |
 | 回复「取消」 | 会话中 | 中止当前添加 / 修改流程 |
 
@@ -573,51 +569,11 @@ Bot：✅ 已添加语音触发  条目名：晚安  范围：仅群 888888  音
 
 ***
 
-<a name="自动同意好友"></a>
-
-## 🤝 自动同意好友（auto-friend）
-
-收到好友请求时自动通过，可控可审计。**指令均为管理员（主人）专用**，普通群友用不到，这里仅作存档。
-
-| 指令 | 说明 |
-| :--- | :--- |
-| `#自动同意好友` | 查看当前状态与今日已通过数 |
-| `#自动同意好友 开启` / `关闭` | 开关自动通过 |
-| `#自动同意好友 白名单模式 开` / `关` | 只通过白名单内的 QQ |
-| `#自动同意好友 关键词 <答案词>` | 仅当验证信息包含该词才通过（留空取消） |
-| `#自动同意好友 欢迎语 <文本>` | 通过后自动私信新好友的内容（留空取消） |
-| `#自动同意好友 通知 开` / `关` | 通过/拒绝是否私聊通知主人 |
-| `#好友白名单 添加` / `删除` / `列表 [QQ]` | 管理白名单 |
-| `#好友黑名单 添加` / `删除` / `列表 [QQ]` | 管理黑名单（永不通过） |
-
-**防刷与配置**（首次加载在插件目录生成 `config.json`）：
-
-| 配置项 | 默认值 | 说明 |
-| :--- | :--- | :--- |
-| `enabled` | `true` | 总开关 |
-| `delayMs` | `1500` | 延迟通过，避免秒通过触发风控 |
-| `whitelistOnly` | `false` | 是否只通过白名单 |
-| `answerKeyword` | `""` | 验证关键词，留空表示不校验 |
-| `minIntervalMs` | `0` | 两次通过的最小间隔 |
-| `dailyLimit` | `0` | 每日通过上限，`0` 为不限制 |
-| `welcome` | `""` | 通过后发送的欢迎语 |
-| `notifyMaster` | `true` | 是否私聊通知主人 |
-
-> 运行时状态（今日已通过数、上次通过时间）存在 `state.json`，按天自动归零。
->
-> 系统自带的 `plugins/system/friend.js` 在 `config.other.autoFriend: 1` 时会**无条件**同意好友，会绕过本插件的黑名单/关键词限制；因此已把 `autoFriend` 置为 `0`，由本插件接管。
-
-**⚠️ 关于「关键词」的注意事项**：SnowLuma 适配器并不推送标准的好友申请事件（`request.friend`），而是把申请当成一条私聊消息（正文 `请求添加你为好友`）下发。插件除监听标准事件外，另加了一条**文案识别兜底**来接手这类申请（否则自动通过会完全失效）。
-
-副作用是：兜底路径**拿不到验证信息**，因此一旦设置了 `关键词`，这类申请会因「验证信息不含关键词」而被拒绝。关键词校验只在能推送标准 `request.friend` 事件的适配器下才真正有效。
-
-***
-
 <a name="明日方舟"></a>
 
 ## 🛡️ 明日方舟（arknights-plugin）
 
-适用插件 `arknights-plugin`。指令前缀默认是 **`#方舟`**，`#明日方舟`、`#arknights`、`#方舟插件` 以及把 `#` 换成 `/` 都等价（由 `config/common.yaml` 的 `prefix_mode` 决定，默认取第 1 种）。下表的命令省略了前缀，实际发送时形如 `#方舟绑定`。
+适用插件 `arknights-plugin`。指令一律以 **`#方舟`** 开头（`#明日方舟`、`#arknights` 和把 `#` 换成 `/` 也行）。下表省略了这个前缀，实际发送形如 `#方舟绑定`。
 
 ### 🛡️ 绑定与账号
 
@@ -685,14 +641,6 @@ Bot：✅ 已添加语音触发  条目名：晚安  范围：仅群 888888  音
 
 > 图鉴、技能、模组、养成统计都是**把命令里的示例干员名换成你要查的干员**，功能本身对所有干员通用。
 
-### 🛡️ 活动推送管理（仅主人）
-
-| 指令 | 说明 |
-| :--- | :--- |
-| `#方舟开启活动推送` | 开启本群活动提醒 |
-| `#方舟关闭活动推送` | 关闭本群活动提醒 |
-| `#方舟更新活动数据` | 清除活动时间缓存并重新获取 |
-
 ### 🛡️ MAA 远程控制
 
 | 指令 | 说明 |
@@ -701,27 +649,6 @@ Bot：✅ 已添加语音触发  条目名：晚安  范围：仅群 888888  音
 | `#方舟我的MAA` | 查看已绑定的设备 |
 | `#方舟MAA+<指令>` | 下发 MAA 任务 |
 | `#方舟MAA任务状态` | 查询已下发的任务状态 |
-
-***
-
-<a name="广播通知"></a>
-
-## 📢 广播通知（gbtz）
-
-**主人专用**，往多个群批量发同一条消息。发指令后机器人会等你发内容，发完自动开始逐群推送；群与群之间默认随机延迟 4–6 秒，避免一次性刷太快。
-
-| 指令 | 说明 |
-| :--- | :--- |
-| `#广播通知` | 向机器人所在的**全部群**广播 |
-| `#白名单广播通知` | 只发给 `other.yaml` 里的 `whiteGroup`（白名单为空则提示失败） |
-| `#黑名单广播通知` | 只发给 `other.yaml` 里的 `blackGroup`（黑名单为空则提示失败） |
-| `0` 或 `#0` | 取消：等待内容时直接取消；已经在推送则发完当前这个群就停 |
-
-推送结束后会回一条汇总，包含成功数、失败数以及失败群号。广播内容支持图文、@ 等完整消息格式（原样转发）。
-
-> `0` 是很短的一词，主人随时发 `0` 都能取消；非主人发 `0` 不会触发。
->
-> 逐群进度不显示，只回最终结果；中途取消的汇总会标注「广播已取消」。白/黑名单取自 `config/config/other.yaml`，改动即时生效。
 
 ***
 
@@ -915,4 +842,4 @@ QQ 群多人小游戏，支持自定义词库与胜率排行，**投票在私聊
 
 ***
 
-*文档最后更新时间：2026-11-24*
+*文档最后更新时间：2026-11-27*
