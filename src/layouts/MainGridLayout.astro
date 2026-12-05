@@ -1,5 +1,8 @@
 ---
 import Live2DWidget from "@components/features/Live2DWidget.astro";
+import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
+import * as path from "node:path";
 
 import SpineModel from "@components/features/SpineModel.astro";
 import Footer from "@components/layout/Footer.astro";
@@ -261,6 +264,56 @@ const navbarWidthFull = siteConfig.navbar.widthFull ?? false;
 // 获取图片质量配置
 const configQuality = getImageQuality();
 const mobileQuality = Math.round(configQuality * 0.9);
+
+// LCP 优化：横幅图在正文 HTML 中位置靠后，浏览器发现得晚。
+// 这里用与 ImageWrapper 相同的参数调用 getImage，生成一模一样的 srcset，
+// 供 <head> 里 media 分流的 preload 提前发起请求（与最终 <picture> 选中的资源一致，不会重复下载）。
+const bannerImageFiles = import.meta.glob<ImageMetadata>(
+	"../**/*.{png,jpg,jpeg,webp,avif}",
+	{ import: "default" },
+);
+
+async function getBannerSrcSet(
+	src: string | undefined,
+	widths: number[],
+	quality: number,
+): Promise<string | null> {
+	if (!src || src.startsWith("/") || src.startsWith("http")) return null;
+	const normalizedPath = path
+		.normalize(path.join("../", src))
+		.replace(/\\/g, "/");
+	const file = bannerImageFiles[normalizedPath];
+	if (!file) return null;
+	const meta = await file();
+	const result = await getImage({
+		src: meta,
+		widths,
+		format: "webp",
+		quality,
+		layout: "constrained",
+		// 与 Picture 组件在响应式布局下自动补的默认值保持一致，否则图片哈希对不上
+		fit: "cover",
+		position: "center",
+	});
+	return result.srcSet.attribute;
+}
+
+const mobileBannerSrcSet =
+	isBannerMode && backgroundImages.mobile.length > 0
+		? await getBannerSrcSet(
+				backgroundImages.mobile[0],
+				[640, 750, 1080],
+				mobileQuality,
+			)
+		: null;
+const desktopBannerSrcSet =
+	isBannerMode && backgroundImages.desktop.length > 0
+		? await getBannerSrcSet(
+				backgroundImages.desktop[0],
+				[1280, 1920, 2560],
+				configQuality,
+			)
+		: null;
 ---
 
 <Layout title={title} banner={banner} description={description} lang={lang} setOGTypeArticle={setOGTypeArticle} postSlug={postSlug}>
@@ -275,6 +328,31 @@ const mobileQuality = Math.round(configQuality * 0.9);
 
 <!-- Navbar -->
 <slot slot="head" name="head"></slot>
+<!-- LCP 优化：按视口 media 分流 preload 横幅图，移动端只预加载移动版、桌面端只预加载桌面版 -->
+<Fragment slot="head">
+	{mobileBannerSrcSet && isHomePageCheck && (
+		<link
+			rel="preload"
+			as="image"
+			type="image/webp"
+			imagesrcset={mobileBannerSrcSet}
+			imagesizes="100vw"
+			media="(max-width: 1023px)"
+			fetchpriority="high"
+		/>
+	)}
+	{desktopBannerSrcSet && (
+		<link
+			rel="preload"
+			as="image"
+			type="image/webp"
+			imagesrcset={desktopBannerSrcSet}
+			imagesizes="100vw"
+			media="(min-width: 1024px)"
+			fetchpriority="high"
+		/>
+	)}
+</Fragment>
 <div id="top-row" class="z-50 pointer-events-none relative transition-all duration-700 mx-auto" class:list={[navbarWidthFull ? "" : "w-full xl:w-[92vw] max-w-(--page-width) px-0 md:px-4"]}>
     <div id="navbar-wrapper" class="pointer-events-auto sticky top-0 transition-all">
         <Navbar></Navbar>
@@ -306,8 +384,8 @@ const mobileQuality = Math.round(configQuality * 0.9);
                     src={backgroundImages.mobile[0]}
                     position={backgroundWallpaper.banner?.position}
                     widths={[640, 750, 1080]}
-                    sizes="100vw"
-                    loading="eager"
+                    sizes="(max-width: 1023px) 100vw, 640px"
+                    loading={isHomePageCheck ? "eager" : "lazy"}
                     fetchpriority="high"
                     quality={mobileQuality}
                 />
@@ -321,7 +399,7 @@ const mobileQuality = Math.round(configQuality * 0.9);
                     src={src}
                     position={backgroundWallpaper.banner?.position}
                     widths={[640, 750, 1080]}
-                    sizes="100vw"
+                    sizes="(max-width: 1023px) 100vw, 640px"
                     loading="eager"
                     fetchpriority="high"
                     quality={mobileQuality}
@@ -339,7 +417,7 @@ const mobileQuality = Math.round(configQuality * 0.9);
                     position={backgroundWallpaper.banner?.position}
                     widths={[1280, 1920, 2560]}
                     sizes="100vw"
-                    loading="eager"
+                    loading="lazy"
                     fetchpriority="auto"
                     quality={configQuality}
                 />
