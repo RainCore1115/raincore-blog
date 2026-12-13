@@ -13,32 +13,47 @@ const { class: className, style } = Astro.props;
 // tokens.ci 用户标识
 const TOKENS_USER = "baka86";
 const profileUrl = `https://tokens.ci/u/${TOKENS_USER}`;
-// compact 版式：只展示 Tokens / Cost 两项，尺寸 680×186
-const embedUrl = `https://tokens.ci/api/embed/${TOKENS_USER}/svg?tokens=compact&cost=compact`;
+// tokens.ci 官方 embed：graph（贡献图）+ detailed（详细统计），原始尺寸 680 宽
+const embeds = [
+	{
+		src: `https://tokens.ci/api/embed/${TOKENS_USER}/svg?template=graph&rank=percent&tokens=compact&cost=compact`,
+		width: 680,
+		height: 239,
+	},
+	{
+		src: `https://tokens.ci/api/embed/${TOKENS_USER}/svg?template=detailed&rank=percent&tokens=compact&cost=compact`,
+		width: 680,
+		height: 354,
+	},
+];
 
 const title = i18n(I18nKey.tokensStats);
 ---
 
 <WidgetLayout name={title} id="tokens-stats" class={className} style={style}>
   <div class="flex flex-col gap-2 pb-1">
-    <a
-      href={profileUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      title={`${title} · tokens.ci`}
-      class="block group"
-    >
-      <img
-        src={embedUrl}
-        alt={`Tokens Stats for @${TOKENS_USER}`}
-        width="680"
-        height="186"
-        loading="lazy"
-        decoding="async"
-        referrerpolicy="no-referrer"
-        class="w-full h-auto rounded-xl transition-transform duration-300 group-hover:scale-[1.015]"
-      />
-    </a>
+    {
+      embeds.map((embed) => (
+        <a
+          href={profileUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={`${title} · tokens.ci`}
+          class="block group"
+        >
+          <img
+            src={embed.src}
+            alt={`Tokens Stats for @${TOKENS_USER}`}
+            width={embed.width}
+            height={embed.height}
+            loading="lazy"
+            decoding="async"
+            referrerpolicy="no-referrer"
+            class="w-full h-auto rounded-xl transition-transform duration-300 group-hover:scale-[1.015]"
+          />
+        </a>
+      ))
+    }
     <a
       href={profileUrl}
       target="_blank"
